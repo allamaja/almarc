@@ -1,0 +1,20 @@
+{
+  "$comment": "Kontrak backend 0.1. Laporan yang dikembalikan backend setelah render. Master penuh bersuara tidak memuat 'mode' dan wajib memuat 'audio'. Preview dan video senyap wajib memuat 'mode'.",
+  "title": "Laporan render",
+  "type": "object",
+  "required": ["format", "width", "height", "frames", "frame_range"],
+  "anyOf": [{"required": ["mode"]}, {"required": ["audio"]}],
+  "properties": {
+    "format": {"enum": ["portrait", "landscape"]},
+    "width": {"type": "integer", "minimum": 2},
+    "height": {"type": "integer", "minimum": 2},
+    "frames": {"type": "integer", "minimum": 1},
+    "frame_range": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}},
+    "mode": {"enum": ["preview-visual", "silent"]},
+    "brand": {"type": "string"},
+    "direction": {"type": "string"},
+    "audio_mode": {"enum": ["silent", "voice", "mix"]},
+    "audio": {"type": "object"},
+    "warnings": {"type": "array", "items": {"type": "object"}}
+  }
+}

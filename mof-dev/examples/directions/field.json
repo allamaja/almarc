@@ -1,0 +1,24 @@
+{
+  "name": "Catatan lapangan",
+  "camera": {
+    "focus": [
+      0.32,
+      0.7
+    ],
+    "zoom": 1.12
+  },
+  "grade": {
+    "brightness": 0.045,
+    "contrast": 0.92,
+    "saturation": 0.23
+  },
+  "type": {
+    "font": "Catatan",
+    "size": 0.047,
+    "position": [
+      0.055,
+      0.84
+    ]
+  },
+  "show_character": true
+}

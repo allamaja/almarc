@@ -1,0 +1,6 @@
+{
+  "name": "Gerak halus",
+  "camera": {"focus": [0.5, 0.5], "zoom": 1, "drift": {"zoom_to": 1.12, "focus_to": [0.45, 0.5]}},
+  "grade": {"brightness": 0, "contrast": 1.05, "saturation": 1.05},
+  "type": {"size": 0.056, "position": [0.055, 0.79], "reveal": "fade"}
+}

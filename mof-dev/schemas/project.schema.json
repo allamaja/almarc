@@ -1,0 +1,58 @@
+{
+  "$comment": "Kontrak backend 0.1. Subset JSON Schema yang dipahami mof/conformance.py: type, required, properties, additionalProperties, items, enum, minimum, exclusiveMinimum, minItems, minProperties, pattern, anyOf.",
+  "title": "Proyek komposisi media",
+  "type": "object",
+  "required": ["fps", "formats", "shots"],
+  "anyOf": [{"required": ["duration"]}, {"required": ["duration_seconds"]}],
+  "properties": {
+    "fps": {"type": ["number", "string"], "$comment": "Angka atau rasio seperti 30000/1001"},
+    "duration": {"type": ["number", "string"], "exclusiveMinimum": 0},
+    "duration_seconds": {"type": ["number", "string"], "exclusiveMinimum": 0},
+    "formats": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "portrait": {"$ref": "#/size"},
+        "landscape": {"$ref": "#/size"}
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "vo": {"type": "string"},
+        "ambience": {"type": "string"},
+        "music": {"type": "string"},
+        "sfx": {"type": "string"}
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "start", "end", "kind"],
+        "anyOf": [{"required": ["asset"]}, {"required": ["asset_role"]}],
+        "properties": {
+          "id": {"type": "string", "pattern": ".+"},
+          "start": {"type": ["number", "string"], "minimum": 0},
+          "end": {"type": ["number", "string"], "exclusiveMinimum": 0},
+          "kind": {"enum": ["photo", "footage"]},
+          "asset": {"type": "string"},
+          "asset_role": {"type": "string"},
+          "caption": {"type": "string"},
+          "label": {"type": "string"},
+          "focus": {"type": "object"},
+          "overlays": {"type": "object"}
+        }
+      }
+    }
+  },
+  "size": {
+    "type": "array",
+    "minItems": 2,
+    "maxItems": 2,
+    "items": {"type": "integer", "minimum": 2}
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Dokumenter",
+  "camera": {
+    "focus": [
+      0.46,
+      0.52
+    ],
+    "zoom": 1
+  },
+  "grade": {
+    "brightness": 0,
+    "contrast": 1,
+    "saturation": 0.94
+  },
+  "type": {
+    "size": 0.056,
+    "position": [
+      0.055,
+      0.79
+    ]
+  }
+}

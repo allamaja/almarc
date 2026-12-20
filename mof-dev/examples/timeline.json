@@ -1,0 +1,28 @@
+{
+  "duration": 4,
+  "fps": "30/1",
+  "vo_duration_seconds": 3.9,
+  "locked_text": "Mari membaca.",
+  "scene_registry": {
+    "rak": "ok"
+  },
+  "shots": [
+    {
+      "id": "a",
+      "start": 0,
+      "end": 2,
+      "scene": "rak",
+      "sfx": [
+        {
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "start": 2,
+      "end": 4,
+      "scene": "rak"
+    }
+  ]
+}

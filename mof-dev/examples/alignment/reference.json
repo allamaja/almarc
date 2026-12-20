@@ -1,0 +1,56 @@
+{
+  "recording_id": "latihan-kata-01",
+  "kind": "synthetic",
+  "provenance": "Batas waktu buatan untuk uji regresi.",
+  "words": [
+    {
+      "shot": "a",
+      "index": 1,
+      "text": "Hakim",
+      "start": 0.1,
+      "end": 0.4
+    },
+    {
+      "shot": "a",
+      "index": 2,
+      "text": "hak",
+      "start": 0.5,
+      "end": 0.7
+    },
+    {
+      "shot": "a",
+      "index": 3,
+      "text": "hak",
+      "start": 0.8,
+      "end": 1
+    },
+    {
+      "shot": "a",
+      "index": 4,
+      "text": "Rani",
+      "start": 1.2,
+      "end": 1.5
+    },
+    {
+      "shot": "a",
+      "index": 5,
+      "text": "Rp12.500",
+      "start": 1.6,
+      "end": 2.8
+    },
+    {
+      "shot": "a",
+      "index": 6,
+      "text": "B.I.",
+      "start": 3,
+      "end": 3.5
+    },
+    {
+      "shot": "b",
+      "index": 1,
+      "text": "hak",
+      "start": 4.2,
+      "end": 4.5
+    }
+  ]
+}

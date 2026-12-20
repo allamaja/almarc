@@ -1,0 +1,12 @@
+{
+  "name": "mof-remotion-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Backend render Remotion untuk kontrak mof 0.1. Satu komposisi generik yang membaca props dari adapter Python.",
+  "dependencies": {
+    "@remotion/cli": "^4.0.240",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.240"
+  }
+}

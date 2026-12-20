@@ -1,0 +1,22 @@
+{
+  "recording_id": "latihan-kata-01",
+  "fps": 30,
+  "duration": 5,
+  "pronunciations": {
+    "BI": "be i"
+  },
+  "shots": [
+    {
+      "id": "a",
+      "start": 0,
+      "end": 4,
+      "line": "Hakim hak hak Rani Rp12.500 B.I."
+    },
+    {
+      "id": "b",
+      "start": 4,
+      "end": 5,
+      "line": "hak"
+    }
+  ]
+}
