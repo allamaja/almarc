@@ -2,20 +2,13 @@
 
 Terima kasih sudah mau mencoba. Kamu tidak perlu paham pemrograman. Yang diuji adalah alatnya, bukan kamu. Kalau ada yang membingungkan, itu temuan yang berguna.
 
-## Yang kamu butuhkan
-- Komputer (validasi awal di Windows 10; macOS dan Linux masih eksperimental) dengan Python 3.9 atau lebih baru.
-- Satu agen AI yang bisa membuka folder dan menjalankan perintah (misalnya Claude Code, Codex, Antigravity). Agen yang hanya bisa chat juga boleh dicoba; hasilnya akan berupa berkas teks.
-- Waktu sekitar 20 menit.
+## Kirim satu pesan ke AI
 
-## Menyiapkan
-1. Ekstrak ZIP ini ke folder dengan nama pendek, misalnya `C:\mof`. Di dalamnya ada folder `mof-dev`.
-2. Buka agen AI-mu di folder `mof-dev`.
-3. Buka lembar catatan (`LEMBAR-CATATAN-PILOT.md`) dan isi jam mulai.
+> Gunakan https://github.com/allamaja/almarc untuk membantuku membuat video. Siapkan ALMARC di workspace ini, baca panduan agennya, dan cek alat yang tersedia. Tanyakan ide dan audiensku, lalu bantu buat preview pertama. Minta izin sebelum memasang alat tambahan. Kalau kamu hanya bisa chat, bantu siapkan konsep dan paket untuk editor.
 
-## Yang diketik ke agen
-Salin teks ini, lalu ganti bagian dalam kurung:
+Kamu boleh langsung menambahkan ide, misalnya video vertikal sepuluh detik tentang cara memilah kertas untuk relawan. Agen mengurus pengambilan proyek dan pemeriksaan alat. Kamu menentukan arah cerita dan memberi masukan setelah melihat preview. Untuk agen yang hanya bisa membaca, hasil awal berupa rencana dan paket serah terima.
 
-> Baca `skill/SKILL.md` di folder ini dan ikuti aturannya. Bantu aku membuat video vertikal 9:16 sekitar 10 detik tentang [topik videomu], untuk [nama divisi atau brand-mu]. Aku belum punya aset apa pun, jadi pakai bahan contoh dulu. Tunjukkan preview, lalu tanyakan apa yang perlu diperbaiki.
+Jika agen tidak bisa mengambil proyek dan kamu ingin mencoba render lokal, gunakan **Code → Download ZIP**, ekstrak ke folder pendek, buka proyek di agen, lalu kirim prompt yang sama. Pemasangan skill permanen bersifat opsional.
 
 ## Yang akan terjadi
 - Agen memeriksa alat di komputermu. Kalau ada yang belum terpasang, ia **bertanya dulu** dan menjelaskan apa yang akan diunduh. Kamu boleh menolak.

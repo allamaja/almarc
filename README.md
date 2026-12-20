@@ -8,21 +8,29 @@ An AI-agnostic framework for creative media planning, production, and quality co
 
 A communications team may know its audience and message before it has a storyboard, a motion designer or a working video toolchain. ALMARC helps an AI agent turn that brief into creative choices, coordinate production tools, show a preview and carry a revision through to delivery. The user decides the direction, approves installations and reviews the result. A renderer handles one stage of that process.
 
-## Try a ten-second video
+## Start with one message
 
-1. [Download the pilot ZIP](https://github.com/allamaja/almarc/archive/refs/heads/main.zip), extract it to a short local path and open the **mof-dev** folder in your AI agent. Git knowledge is optional.
-2. Give the agent the prompt below. Use fictional material for your first run.
-3. Watch the preview on your target device. Ask for one change, such as a shorter caption on the second shot. Keep the revised output under a new name.
+Paste this into your AI agent. You can add your audience or creative brief in the same message, in any language.
 
-> Read skill/SKILL.md and follow the modules needed for this task. Help me make a ten-second vertical video for volunteers explaining where to put used paper. Use synthetic examples. Offer two story angles and let me choose one. Check which tools are available, ask before installing anything, then show me a preview. Keep project files outside mof-dev.
+> Gunakan https://github.com/allamaja/almarc untuk membantuku membuat video. Siapkan ALMARC di workspace ini, baca panduan agennya, dan cek alat yang tersedia. Tanyakan ide dan audiensku, lalu bantu buat preview pertama. Minta izin sebelum memasang alat tambahan. Kalau kamu hanya bisa chat, bantu siapkan konsep dan paket untuk editor.
 
-| Your environment | How to start |
-|---|---|
-| Agent can read files and run commands | Open mof-dev. Ask it to run python -B -m mof lingkungan and explain what it can render locally. |
-| Agent can only read the repository | Open the [skill](mof-dev/skill/SKILL.md) and ask for a brief, shot plan and [handoff for an editor](mof-dev/skill/modul/tanpa-eksekusi.md). Rendering needs an execution environment. |
-| Tools are missing | Ask which step needs each tool, what will be downloaded and which alternatives work now. Approve installations individually. |
+The agent handles setup in the current workspace. You choose the audience, story and revisions. An agent with file and command access should follow the [first-run instructions](skills/almarc/SKILL.md), fetch or reuse the repository, check local tools, and show a preview. A read-only agent can prepare a [production handoff](mof-dev/skill/modul/tanpa-eksekusi.md).
 
-For an Indonesian walkthrough, open [Petunjuk rekan](PETUNJUK-REKAN.md) and the [pilot worksheet](LEMBAR-CATATAN-PILOT.md). The production skill and much of the CLI guidance are currently in Indonesian.
+### Optional native discovery
+
+For repeated use, a project may register the small skill in [skills/almarc](skills/almarc/SKILL.md). Its frontmatter name matches its directory as required by the [Agent Skills specification](https://agentskills.io/specification). The entry retrieves the full toolkit into the working project when needed. The production modules stay with their Python runtime in the same checkout.
+
+Codex uses a project skill under .agents/skills/almarc and Claude Code supports .claude/skills/almarc. With permission to use the optional Skills CLI, run the following from the target project to select the skill and agent explicitly (replace codex with claude-code for that target):
+
+```sh
+npx skills add allamaja/almarc --skill almarc --agent codex
+```
+
+Reading the repository directly needs neither Node nor registration. Project registration writes files locally. Ask before downloading the CLI, installing runtimes or registering a skill outside the project. Other agents can follow the first-run instructions directly; host discovery and execution vary. See [Codex skills](https://developers.openai.com/codex/skills/), [Claude Code skills](https://code.claude.com/docs/en/skills) and the [Skills CLI](https://github.com/vercel-labs/skills).
+
+### Manual fallback
+
+If the agent cannot fetch the repository, [download the ZIP](https://github.com/allamaja/almarc/archive/refs/heads/main.zip), extract it to a short path and open the extracted project in the agent. Use the same prompt. See the [Indonesian guide](PETUNJUK-REKAN.md) and [pilot worksheet](LEMBAR-CATATAN-PILOT.md).
 
 ## How the pieces fit
 
