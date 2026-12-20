@@ -1,5 +1,6 @@
 import ast
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -9,7 +10,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from mof import arah, backend, lingkungan, profil, starter
+from mof import arah, backend, doctor, lingkungan, profil, starter
 from mof.composition import check_motion
 from mof.validation import validate
 
@@ -91,6 +92,25 @@ class Skill(unittest.TestCase):
 
 
 class Lingkungan(unittest.TestCase):
+    def test_browser_on_linux_path_without_launch(self):
+        with mock.patch.object(doctor.sys, "platform", "linux"), mock.patch.object(
+            doctor.shutil, "which", side_effect=lambda name: "/bin/google-chrome" if name == "google-chrome" else None
+        ):
+            result = doctor.browser_state()
+        self.assertEqual(result["binary_di_PATH"], "google-chrome")
+        self.assertEqual(result["uji_peluncuran"], "belum diuji")
+
+    def test_windows_browser_outside_path(self):
+        with tempfile.TemporaryDirectory() as root, mock.patch.dict(os.environ, {"ProgramFiles": root}, clear=True), \
+                mock.patch.object(doctor.sys, "platform", "win32"), mock.patch.object(doctor.shutil, "which", return_value=None):
+            self.assertIsNone(doctor.browser_state()["binary"])
+            browser = Path(root, "Google/Chrome/Application/chrome.exe")
+            browser.parent.mkdir(parents=True)
+            browser.touch(mode=0o755)
+            result = doctor.browser_state()
+        self.assertIsNone(result["binary_di_PATH"])
+        self.assertEqual(result["binary"], "chrome.exe")
+
     def test_nothing_available(self):
         with mock.patch.object(lingkungan, "present", return_value=False), \
                 mock.patch.object(lingkungan, "remotion_state", return_value=dict(terpasang=False, panjang_path_browser=100, path_berisiko=False)):

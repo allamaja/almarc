@@ -1,4 +1,5 @@
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -19,6 +20,28 @@ def probe(name):
     except (OSError, subprocess.TimeoutExpired):
         pass
     return {"status": "tidak dapat diperiksa"}
+
+
+def browser_state():
+    """Look for a Chromium executable without launching it or reading a user profile."""
+    names = ("chromium", "chromium-browser", "google-chrome", "google-chrome-stable",
+             "chrome", "chrome-headless-shell", "msedge", "microsoft-edge")
+    name = next((candidate for candidate in names if shutil.which(candidate)), None)
+    paths = []
+    if not name and sys.platform == "win32":
+        for key in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"):
+            if os.environ.get(key):
+                for relative in ("Google/Chrome/Application/chrome.exe", "Microsoft/Edge/Application/msedge.exe",
+                                 "Chromium/Application/chrome.exe"):
+                    paths.append(Path(os.environ[key]) / relative)
+    elif not name and sys.platform == "darwin":
+        for folder in (Path("/Applications"), Path.home() / "Applications"):
+            for app in ("Google Chrome", "Chromium", "Microsoft Edge"):
+                paths.append(folder / (app + ".app") / "Contents/MacOS" / app)
+    installed = next((p for p in paths if p.is_file() and os.access(p, os.X_OK)), None)
+    return {"binary_di_PATH": name, "binary": name or (installed.name if installed else None),
+            "sumber": "PATH" if name else ("lokasi standar" if installed else None),
+            "uji_peluncuran": "belum diuji"}
 
 
 def doctor(task, project):
@@ -43,9 +66,7 @@ def doctor(task, project):
         report["paket"] = {name: {"dideklarasikan": name in declared if declared is not None else None,
                                   "manifest_lokal_ada": (project/"node_modules"/name/"package.json").is_file()}
                            for name in ("remotion", "@remotion/cli")}
-        candidates = ("chrome", "chromium", "chromium-browser", "msedge")
-        report["browser"] = {"binary_di_PATH": next((name for name in candidates if shutil.which(name)), None),
-                             "uji_peluncuran": "belum diuji"}
+        report["browser"] = browser_state()
         report["render"] = "belum diuji"
         advice = "Periksa prasyarat di https://www.remotion.dev/docs/ dan izin instalasi serta biaya lisensi tim. Alternatifnya siapkan handoff. Setelah setup uji satu frame."
     report["berikutnya"] = advice

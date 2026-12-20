@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 from . import remotion_backend
+from .doctor import browser_state
 
 DOWNLOAD_NOTE_REMOTION = ("Paket npm (remotion, @remotion/cli, react, react-dom) dan browser headless yang diunduh Remotion "
                           "saat render pertama. Di workspace pengembang ini browser sekitar 300 MB dan paket @remotion "
@@ -66,7 +67,7 @@ def laporan():
                               unduhan="Node.js LTS dari sumber resmi. Periksa ukurannya sebelum memasang.",
                               lisensi="Node.js berlisensi MIT.", batal="Copot lewat paket manajer yang sama."))
         if not remotion["terpasang"]:
-            belum.append(dict(item="Remotion di backends/remotion", alasan="Belum dipasang. Tanpa itu, gerak tidak tersedia dan backend ffmpeg dipakai."))
+            belum.append(dict(item="Remotion di backends/remotion", alasan="Belum dipasang. Adapter Remotion belum tersedia; animasi kustom tetap dapat dipertimbangkan."))
             perlu.append(dict(untuk="Remotion (backend gerak)", perintah="npm install", folder=str(remotion_backend.BACKEND_DIR),
                               unduhan=DOWNLOAD_NOTE_REMOTION, lisensi=LICENSE_NOTE_REMOTION,
                               batal="Hapus folder backends/remotion/node_modules."))
@@ -76,5 +77,7 @@ def laporan():
                                  "Pindahkan mof-dev ke path pendek seperti C:\\mof."))
     optional = [] if whisper else [dict(item="faster-whisper", alasan="Opsional, hanya untuk `align-id --audio`. Tidak diperlukan untuk produksi biasa.")]
     return dict(os=sys.platform, python=sys.version.split()[0], alat=tools, remotion=remotion, faster_whisper=whisper,
+                browser=browser_state(), pillow=importlib.util.find_spec("PIL") is not None,
+                hyperframes_di_PATH=present("hyperframes"),
                 bisa=bisa, belum=belum, opsional=optional, perlu_persetujuan=perlu,
                 catatan="Laporan ini hanya membaca. Tidak ada yang dipasang. Setiap perintah di perlu_persetujuan dijalankan manusia setelah menyetujui.")

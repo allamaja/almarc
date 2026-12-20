@@ -56,6 +56,8 @@ The **skill** guides the conversation about audience, purpose, narrative, brand,
 
 You can compare visual directions, produce portrait or landscape output, mix VO with ambience, effects and optional music, preview a frame range and recover a project for another editor. Brand choices and approval of the final piece stay with the user. For a first experiment, try the same message with a documentary direction and a poster direction. Ask which shot best communicates the action.
 
+If a shot calls for a different production method, consult the relevant entry in the [production capability registry](mof-dev/docs/production-capabilities.md).
+
 ## Environment and evidence
 
 The toolkit specifies Python 3.9+. Video production needs FFmpeg and FFprobe on PATH. Remotion also requires Node and separate packages; check the terms for the versions you install. Third-party tools, browsers, fonts and media are supplied separately. See the [component notice](mof-dev/NOTICE.md).
