@@ -4,7 +4,7 @@ Dari modul produksi, gunakan daftar ini saat perlu memilih metode atau mencari a
 
 ## Memilih metode
 
-Mulai dari perubahan yang harus terlihat atau terdengar agar penonton menangkap pesan. Catat bahan tersedia, durasi, resolusi target, tuntutan revisi dan tenggat. Cocokkan dengan satu metode utama dan satu cadangan dari bagian di bawah. Untuk montage wawancara, mulai dari footage dan audio. Untuk menggambarkan sebuah proses tanpa bahan, coba ilustrasi prosedural. Untuk tipografi kompleks dengan aset SVG, pertimbangkan browser. Beri pengguna alasan kreatif singkat; ia boleh memilih pendekatan lain.
+Gunakan brief dan arah kreatif yang sedang dikerjakan untuk membandingkan metode yang layak. Perhitungkan bahan, durasi, resolusi, kebutuhan revisi dan tenggat. Tawarkan alternatif jika ada kendala teknis atau pengguna ingin mengeksplorasi. Pengamatan dari pilot berlaku dalam konteks karya yang diuji.
 
 Cek akses file, ruang temporer, waktu sesi dan memori yang diperlukan sebelum render panjang. Di worker kecil, stream frame atau render rentang pendek. Uji satu shot representatif terlebih dahulu, termasuk font, gerak dan ekspor. Jika gagal, catat penyebab, ubah satu asumsi atau pindah ke cadangan. Pakai kembali bukti tes yang masih berlaku. Simpan catatan ringkas alih-alih mengulang seluruh log pada setiap turn.
 

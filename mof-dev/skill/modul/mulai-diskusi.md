@@ -20,7 +20,7 @@ Tambahkan: "Kalau belum yakin, ceritakan saja dengan kata-katamu." Jangan menany
 Bila pengguna berkata "jangan produksi dulu" atau "diskusi saja": jangan menjalankan perintah, jangan membuat proyek, jangan menulis berkas. Lanjutkan diskusi sampai pengguna meminta produksi. Boleh menyebut langkah berikutnya sebagai tawaran, tanpa memulainya.
 
 ## Bila pengguna siap
-Tawarkan mulai dari satu gambar berlabel supaya ide langsung terbaca, lalu muat `modul/produksi-video.md`. Bila pengguna tidak peduli detail ("percayakan padamu"), pakai tingkat otomatis dan katakan pilihan apa yang kamu ambil serta mengapa.
+Saat pengguna siap, muat `modul/produksi-video.md` dan lanjutkan dari arah yang sudah disepakati. Jika keputusan didelegasikan, jelaskan pilihanmu secara singkat.
 
 ## Yang dihindari
 Mengarang fakta, angka, nama penerima manfaat, atau kutipan. Menjanjikan hasil render sebelum alatnya dijalankan. Menjelaskan seluruh alat sekaligus.
