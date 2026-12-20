@@ -13,7 +13,17 @@ Hasil `status`: `sama`, `lebih-panjang`, atau `lebih-pendek` (toleransi 0,05 det
 Tunggu pilihan pengguna sebelum memotong atau merender. Isi `vo_duration_seconds` di `project.json` dengan hasil ukur: bila lebih besar dari `duration`, `validate` memberi galat.
 
 ## Inventaris klip
-Sebelum memotong, ukur setiap klip: `python -B -m mof ukur klip1.mp4 klip2.mp4 ...`. Catat durasi, ukuran, fps, dan ada tidaknya audio. Tanyakan urutan yang terkunci. Footage diputar dari awal sumber pada tiap shot dan harus cukup panjang untuk durasi shot itu.
+Untuk beberapa klip, mulai dari satu panggilan murah: `python -B -m mof ukur klip1.mp4 klip2.mp4`. Simpan durasi, dimensi, fps, jenis stream, kanal audio dan asal/hak setiap klip. Gunakan lagi inventaris selama sumber tetap sama. Cek frame representatif untuk crop atau pilihan shot. Bandingkan durasi dengan target; gunakan durasi aktual jika brief membebaskan timing. Tanyakan urutan hanya bila penting dan belum diputuskan.
+
+## Intent audio dan bukti dialog
+Ikuti brief: senyap, suara klip asli, VO, ambience/SFX, musik atau kombinasi. Bila keputusan diserahkan, pilih dan sebutkan singkat. Bila pilihan belum jelas dan akan mengubah hasil, tanyakan satu hal: “Suara asli klip perlu dipertahankan?” Rekaman pengguna atau TTS dapat ditawarkan bila tersedia dan diizinkan. Hormati VO terkunci.
+
+Catat **audio** (stream ada/tidak; sudah didengar atau belum) terpisah dari **naskah**. Jika dialog penting, cek apakah teks acuan tersedia; dengarkan potongan terkait dan tinjau jeda bila bisa. Tandai naskah: terkonfirmasi oleh peninjau, indikasi ASR, perlu tinjauan, atau tidak diuji. Cocokkan dugaan frasa hilang atau variasi ejaan dengan sumber sebelum mengambil keputusan. Pertahankan suara asli sampai ada persetujuan untuk menghapus atau menggantinya.
+
+Jalur footage `compose` membuat gambar tanpa audio sumber, lalu mencampur stem proyek. Untuk suara asli, petakan stream eksplisit di jalur kustom, pertahankan sinkronisasi dan periksa hasil decode terhadap sumber pada interval yang dipakai. Atau siapkan handoff. `--no-music` hanya meniadakan musik. Periksa master memakai `qc-master` dengan profil sesuai intent; keberadaan stream saja belum membuktikan dialog utuh atau enak didengar.
+
+## Informasi yang harus persis
+Bila ada angka, URL, logo resmi atau instruksi presisi, ambil dari sumber yang disetujui. Pisahkan dari gambar generatif, simpan teks/logo dan perintah overlay yang bisa dirender ulang. Periksa satu still sebelum render mahal: cocokkan isi dengan acuan, lihat ukuran baca, tepi kanvas, wajah/tangan dan unsur utama yang perlu terlihat. Cek kembali bagian yang berubah setelah revisi. Cukup tinjau manual; jika tidak bisa melihat, tandai untuk peninjau.
 
 ## Menyusun `project.json` dari klip
 Alat tidak membuatnya otomatis. Tulis seperti ini (tanpa caption, jadi tidak perlu `--brand`):
@@ -31,7 +41,7 @@ Alat tidak membuatnya otomatis. Tulis seperti ini (tanpa caption, jadi tidak per
 Contoh ini 10 detik. Samakan `duration` dan `vo_duration_seconds` dengan VO terkunci. Aturan: shot berurutan tanpa celah, `start` dan `end` dalam detik, aset di dalam folder proyek. Klip lanskap diubah ke vertikal dengan memotong menurut `focus` (x dan y antara 0 dan 1). Bila klip lebih pendek dari shot-nya, render gagal dengan pesan jelas: pilih klip lain atau perpendek shot, jangan memperpanjang klip diam-diam.
 
 ## Bila total klip lebih panjang dari video
-Contoh: enam klip 6 detik (36 detik) untuk video 30 atau 32 detik. Footage selalu diputar **dari awal** sumber, dan alat belum bisa memilih titik mulai di dalam klip. Panjang tiap shot menentukan seberapa banyak klip dipakai (dari awal sampai batas shot). Bagi durasi video ke shot (misalnya 32 detik dibagi enam shot) sehingga jumlahnya sama dengan `duration`, dan jelaskan kepada pengguna bahwa bagian akhir klip yang lebih panjang tidak terpakai. Bila pengguna ingin bagian tengah klip, katakan itu belum bisa dan minta klip dipotong lebih dulu dengan alat penyuntingan mereka. Tanyakan juga urutan klip dan apakah ada orang di klip (lihat `modul/hak-dan-etika.md`).
+Contoh: enam klip 6 detik (36 detik) untuk video 30 atau 32 detik. Footage selalu diputar **dari awal** sumber, dan alat belum bisa memilih titik mulai di dalam klip. Panjang tiap shot menentukan seberapa banyak klip dipakai (dari awal sampai batas shot). Bagi durasi video ke shot (misalnya 32 detik dibagi enam shot) sehingga jumlahnya sama dengan `duration`, dan jelaskan kepada pengguna bahwa bagian akhir klip yang lebih panjang tidak terpakai. Bila pengguna ingin bagian tengah klip, katakan itu belum bisa dan minta klip dipotong lebih dulu dengan alat penyuntingan mereka. Gunakan urutan yang disepakati serta izin orang yang tampil (lihat `modul/hak-dan-etika.md`).
 
 ## Tanpa musik
 Tambahkan `--no-music` pada `compose` bila tidak ada musik. VO dan stem ambience atau SFX tetap ikut.

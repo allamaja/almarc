@@ -45,3 +45,5 @@ The dimensions describe the shared copies, not necessarily the original renders.
 - **Measure adoption and reproducibility:** capture the exact commit, agent/model (if known), mobile/browser/local or cloud context, first preview time, requested revision, audio intent and outcome, and whether help was needed. Compare matched briefs with and without ALMARC in the same environment before attributing quality or efficiency gains to the framework.
 
 These cases indicate diverse early usage and interest, not certified platform compatibility, a causal improvement over unaided agents, advertising effectiveness, or production readiness. Treat proposed priorities as candidates for small, evidence-led changes; preserve the existing audited baseline and agent-first onboarding.
+
+[Imported-footage P0 check](mof-dev/docs/p0-footage-check.md) records the synthetic silent and keep-source briefs, overlay review, matched production timings and limits of the comparison.

@@ -14,7 +14,7 @@ Pengguna cukup menyebut video apa yang ingin dibuat. Kamu memandu, memilih alat,
 |---|---|
 | Permintaan terbuka, ide, atau "diskusi dulu" | `modul/mulai-diskusi.md` |
 | Membuat video, preview, master, revisi (poster: lihat catatan di modul ini) | `modul/produksi-video.md` dan `modul/hak-dan-etika.md` |
-| Pengguna punya klip atau VO final | `modul/bahan-dan-vo.md` |
+| Pengguna punya klip/VO, perlu suara sumber atau overlay informasi presisi | `modul/bahan-dan-vo.md` |
 | Menyiapkan berkas tanpa bisa menjalankan perintah | `modul/tanpa-eksekusi.md` |
 | Pindah ke brand atau divisi lain | `modul/ganti-brand.md` |
 | Ada alat yang belum terpasang | `modul/pasang-alat.md` |
