@@ -36,6 +36,7 @@ def main():
     evidence = aligner.add_mutually_exclusive_group()
     evidence.add_argument("--words", type=Path)
     evidence.add_argument("--audio", type=Path)
+    aligner.add_argument("--cek-naskah", action="store_true", help="Bandingkan teks per shot dengan bukti kata; tandai bagian untuk ditinjau")
     aligner.add_argument("--model", type=Path)
     aligner.add_argument("--shot", help="ID shot untuk mencari kata")
     aligner.add_argument("--find", help="Cari semua kemunculan token utuh pada shot")
@@ -192,7 +193,8 @@ def main():
                     words = source["words"]
                 elif args.audio:
                     words = recognize(args.audio,args.model)
-                result = align(args.timeline,words)
+                kind = "local_asr" if args.audio else "provided_words" if args.words else "none"
+                result = align(args.timeline, words, kind if args.cek_naskah else None)
                 if args.find is not None or args.shot is not None:
                     if not args.find or args.shot not in {b["id"] for b in result["beats"]}:
                         parser.error("Gunakan --find dengan --shot yang ada pada timeline.")

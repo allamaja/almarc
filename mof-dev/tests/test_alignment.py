@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import unittest
+import tempfile
 from mof.alignment import align, expand, score
 
 BASE = Path(__file__).resolve().parents[1]/"examples"/"alignment"
@@ -50,6 +51,42 @@ class Alignment(unittest.TestCase):
         self.ref["recording_id"]="lain"
         with self.assertRaises(ValueError):
             score(result,self.ref)
+
+    def test_script_review_variants_repeats_gaps_and_noise(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "t.json"
+            timeline = dict(recording_id="fixture", fps=24, duration=8,
+                            shots=[dict(id="a", start=0, end=8, line="Aktivitas tim tim di ruang lima")])
+            def check(text):
+                path.write_text(json.dumps(timeline), encoding="utf8")
+                rows = [dict(text=w, start=i, end=i + 0.4) for i, w in enumerate(text.split())]
+                result = align(path, rows, "provided_words")["script_review"]
+                return result["shots"][0]
+
+            self.assertEqual(check("aktifitas tim tim di ruang lima")["differences"][0]["kind"], "different_wording")
+            timeline["pronunciations"] = {"aktifitas": "aktivitas"}
+            self.assertEqual(check("aktifitas tim tim di ruang lima")["status"], "consistent_with_evidence")
+            gap = check("aktivitas tim tim lima")["differences"]
+            self.assertEqual([(r["expected"], r["first_index"], r["last_index"]) for r in gap],
+                             [("di ruang", 4, 5)])
+            self.assertEqual((gap[0]["listen_from"], gap[0]["listen_until"]), (2, 3.4))
+            repeated = check("aktivitas tim di ruang lima")["differences"]
+            self.assertEqual(len(repeated), 1)
+            self.assertEqual(repeated[0]["expected"], "tim")
+            self.assertEqual(check("aktivitas tim desis tim di ruang lima")["differences"][0]["observed"], "desis")
+            self.assertEqual(check("")["status"], "no_word_evidence")
+            timeline["shots"][0]["line"] = ""
+            self.assertEqual(check("desis")["status"], "no_expected_text")
+
+    def test_estimates_and_cross_boundary_evidence_do_not_confirm_script(self):
+        self.assertNotIn("script_review", align(self.timeline, self.obs))
+        report = align(self.timeline, [], "none")
+        self.assertTrue(report["counts"]["estimated"])
+        self.assertEqual(report["script_review"]["status"], "not_tested")
+        crossing = dict(text="hak", start=3.9, end=4.1)
+        review = align(self.timeline, self.obs[:-1] + [crossing], "provided_words")["script_review"]
+        self.assertEqual(review["outside_shots"], [crossing])
+        self.assertEqual(review["status"], "needs_review")
 
     def test_empty_evidence(self):
         result = align(self.timeline,[])

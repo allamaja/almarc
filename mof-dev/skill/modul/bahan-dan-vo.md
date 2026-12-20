@@ -22,6 +22,8 @@ Catat **audio** (stream ada/tidak; sudah didengar atau belum) terpisah dari **na
 
 Jalur footage `compose` membuat gambar tanpa audio sumber, lalu mencampur stem proyek. Untuk suara asli, petakan stream eksplisit di jalur kustom, pertahankan sinkronisasi dan periksa hasil decode terhadap sumber pada interval yang dipakai. Atau siapkan handoff. `--no-music` hanya meniadakan musik. Periksa master memakai `qc-master` dengan profil sesuai intent; keberadaan stream saja belum membuktikan dialog utuh atau enak didengar.
 
+Jika kelengkapan dialog penting, pakai `align-id --cek-naskah` dengan bukti yang tersedia. Baca [cara menafsirkan laporan](../../docs/script-review.md) saat diperlukan.
+
 ### Bila perlu meninjau jeda
 Pada salinan kerja, `python -B -m mof ukur klip.mp4 --jeda 0.25` menambahkan daftar interval audio rendah (detik) serta satu usulan rentang sumber dengan margin 0,25 detik. Margin dapat diganti. Jeda di tengah tetap utuh. Gunakan metadata biasa tanpa opsi ini untuk inventaris rutin. Gunakan kembali laporan selama sumber dan margin sama.
 

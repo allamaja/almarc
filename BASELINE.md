@@ -49,3 +49,5 @@ These cases indicate diverse early usage and interest, not certified platform co
 [Imported-footage P0 check](mof-dev/docs/p0-footage-check.md) records the synthetic silent and keep-source briefs, overlay review, matched production timings and limits of the comparison.
 
 [Optional pause review](mof-dev/docs/p1-pause-review.md) records source-range suggestions, the source-offset audit, and matched full-preview timings.
+
+[Opt-in script completeness review](mof-dev/docs/script-review.md) includes saved word evidence, offline ASR on synthetic speech and noise, and human-review limits.

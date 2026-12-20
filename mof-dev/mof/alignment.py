@@ -78,7 +78,40 @@ def recognize(audio, model):
     return [dict(text=w.word.strip(), start=w.start, end=w.end) for seg in segments for w in seg.words or [] if w.end>w.start]
 
 
-def align(timeline, evidence):
+def review_shot(beat, display, positions, candidates, origins, matcher, evidence_kind):
+    """Describe textual differences. Estimated word timings are never evidence."""
+    differences = []
+    for op, a, b, c, d in matcher.get_opcodes():
+        if op == "equal":
+            continue
+        kinds = {"replace": "different_wording", "delete": "expected_without_match", "insert": "extra_evidence"}
+        item = {"kind": kinds[op]}
+        if a < b:
+            first, last = positions[a], positions[b - 1]
+            item.update(expected=" ".join(display[first:last + 1]), first_index=first + 1, last_index=last + 1)
+        if c < d:
+            group = candidates[origins[c]:origins[d - 1] + 1]
+            item.update(observed=" ".join(w["text"] for w in group),
+                        observed_start=group[0]["start"], observed_end=group[-1]["end"])
+        if op == "delete" and origins:
+            # Include neighboring evidence, not a fabricated timestamp for the absent word.
+            item["listen_from"] = candidates[origins[c - 1]]["start"] if c else beat["start"]
+            item["listen_until"] = candidates[origins[c]]["end"] if c < len(origins) else beat["end"]
+        differences.append(item)
+    if not display:
+        status = "no_expected_text"
+    elif evidence_kind == "none":
+        status = "not_tested"
+    elif not origins:
+        status = "no_word_evidence"
+    elif differences:
+        status = "needs_review"
+    else:
+        status = "consistent_with_evidence"
+    return dict(shot=beat["id"], status=status, differences=differences if display and origins else [])
+
+
+def align(timeline, evidence, review_kind=None):
     issues = validate(timeline)["errors"]
     if issues:
         raise ValueError(str(issues))
@@ -94,15 +127,20 @@ def align(timeline, evidence):
             raise ValueError("Bukti waktu harus berurutan, terpisah, dan berlabel valid.")
         last = end
     beats, result = [], []
+    reviews = []
+    unused = {id(w): w for w in evidence} if review_kind else None
     for shot in data["shots"]:
         start,end = interval(shot)
         beats.append(dict(id=shot["id"],start=start,end=end))
         script = shot.get("vo",shot.get("line",""))
         words = tokens(script)
         expected = []
-        for word in words:
+        positions = []
+        for idx, word in enumerate(words):
             units = expand(word,aliases)
             expected.extend(units)
+            if review_kind:
+                positions.extend([idx] * len(units))
         candidates = [w for w in evidence if start <= w["start"] and w["end"] <= end]
         observed, origins = [], []
         for i,item in enumerate(candidates):
@@ -110,8 +148,13 @@ def align(timeline, evidence):
                 units = expand(word,aliases)
                 observed.extend(units)
                 origins.extend([i]*len(units))
+        matcher = SequenceMatcher(None, expected, observed, autojunk=False)
+        if review_kind:
+            reviews.append(review_shot(beats[-1], words, positions, candidates, origins, matcher, review_kind))
+            for item in candidates:
+                unused.pop(id(item), None)
         matched = {}
-        for a,b,count in SequenceMatcher(None,expected,observed,autojunk=False).get_matching_blocks():
+        for a,b,count in matcher.get_matching_blocks():
             matched.update((a+j,b+j) for j in range(count))
         anchors = {}
         cursor = 0
@@ -141,8 +184,17 @@ def align(timeline, evidence):
                 result.append(dict(shot=shot["id"],index=i+1,text=words[i],start=right,end=stop,source=source))
             previous,left = i,stop
     counts = Counter(w["source"] for w in result)
-    return dict(recording_id=data["recording_id"], duration_seconds=beats[-1]["end"], beats=beats,
+    report = dict(recording_id=data["recording_id"], duration_seconds=beats[-1]["end"], beats=beats,
                 words=result, counts=dict(counts), estimated_percent=100*counts["estimated"]/len(result) if result else 0)
+    if review_kind:
+        clear = bool(reviews) and all(s["status"] == "consistent_with_evidence" for s in reviews)
+        status = "consistent_with_evidence" if clear and not unused else "needs_review"
+        report["script_review"] = dict(
+            evidence=review_kind, status="not_tested" if review_kind == "none" else status,
+            shots=reviews, outside_shots=list(unused.values()),
+            note="Perbandingan teks setelah normalisasi. Cocok bukan konfirmasi manusia. "
+                 "Periksa perbedaan pada audio asli; jangan otomatis mengubah naskah atau media.")
+    return report
 
 
 def score(prediction, reference):
