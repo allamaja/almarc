@@ -62,7 +62,7 @@ The toolkit specifies Python 3.9+. Video production needs FFmpeg and FFprobe on 
 
 Sprint 11 was audited on Windows 10, Python 3.12.10, FFmpeg 9.1, Node 24.15.0 and Remotion 4.0.548. With Remotion available, 76 tests passed. In the clean extraction, 74 passed and two Remotion tests skipped. Both backends passed the tested contract. Each reproduced its own revised master after recovery. The Remotion output differed visually from the historical reference; its decoded audio matched.
 
-Linux and macOS have yet to be validated. Earlier agent trials and one independent technical handoff cover limited environments. Read-only agents, artistic quality and usability for beginners still need systematic evaluation. Remotion currently accepts photos at integer frame rates. Review captions, audio and pacing on the intended device. Human-annotated accuracy for Indonesian word alignment is unmeasured. This pilot carries no production-readiness claim.
+One user reported that Gemini Task ran the toolkit in a Linux cloud environment with Python and FFmpeg. They preferred a custom 2D animation to the built-in placeholder preview. This is one production observation. Broader Linux coverage and macOS remain unverified. Earlier agent trials and one independent technical handoff cover limited environments. Read-only agents, artistic quality and usability for beginners still need systematic evaluation. Remotion currently accepts photos at integer frame rates. Review captions, audio and pacing on the intended device. Human-annotated accuracy for Indonesian word alignment is unmeasured. This pilot carries no production-readiness claim.
 
 ## Share feedback
 

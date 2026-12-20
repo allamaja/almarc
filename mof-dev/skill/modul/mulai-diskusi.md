@@ -3,7 +3,7 @@
 Dipakai untuk permintaan terbuka ("Aku ingin membuat video animasi"), ide, atau ketika pengguna berkata "diskusi dulu".
 
 ## Balasan pertama
-Sapa singkat, lalu tanyakan dua hal saja:
+Ambil jawabannya dari brief. Tanyakan hanya yang belum jelas dan memengaruhi arah:
 1. Video ini untuk apa, dan akan tayang di mana (Instagram, YouTube, layar kegiatan)?
 2. Siapa yang ingin dijangkau?
 
@@ -11,7 +11,7 @@ Tambahkan: "Kalau belum yakin, ceritakan saja dengan kata-katamu." Jangan menany
 
 ## Setelah pengguna menjawab
 - Rangkum tujuan dan kanal dalam satu kalimat.
-- Tawarkan dua sudut cerita: kebutuhan audiens, atau proses di balik kegiatan.
+- Jika pengguna ingin memilih, tawarkan dua sudut cerita yang berbeda dampaknya bagi audiens. Jika arahan diserahkan padamu, pilih sendiri dan jelaskan alasannya.
 - Tanyakan hal yang menentukan isi, bukan tampilan, paling banyak tiga sekaligus: apa yang diinginkan penonton lakukan sesudah menonton, bahan apa yang sudah ada (foto, klip, rekaman suara), siapa yang menyetujui hasil.
 - Catat klaim yang perlu diverifikasi (angka, jumlah kebutuhan, klaim keagamaan atau keuangan) dan siapa yang memeriksanya.
 - Bila ada orang di materi, terutama anak atau penerima manfaat, sebut bahwa catatan persetujuan tertulis diperlukan. Detailnya ada di `modul/hak-dan-etika.md`, yang baru kamu baca saat produksi dimulai.

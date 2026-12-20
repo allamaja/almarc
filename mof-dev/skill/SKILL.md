@@ -28,10 +28,10 @@ Pengguna cukup menyebut video apa yang ingin dibuat. Kamu memandu, memilih alat,
 4. **Nama keluaran selalu baru.** Jangan menimpa render lama.
 5. **Satu brand pada satu waktu.** Saat pindah brand, mulai dari profil baru dan kosongkan semua dari brand sebelumnya.
 6. **Catat hak setiap aset** di `rights.json`. Materi tentang anak, penerima manfaat, atau klaim keagamaan dan keuangan perlu tinjauan manusia.
-7. **Jangan menilai kualitas artistik.** Tampilkan hasilnya dan biarkan pemilik memutuskan.
+7. **Tinjau karya sebelum ditampilkan.** Jelaskan satu temuan konkret dari bagian yang bisa kamu periksa. Pemilik memberi persetujuan akhir.
 
 ## Tiga tingkat arahan kreatif
-- **Otomatis:** pengguna berkata "langsung produksi". Pilih arah dengan `mof arah pilih`, jelaskan alasannya, lalu buat preview.
+- **Otomatis:** pengguna berkata "langsung produksi". Pilih pendekatan sesuai brief, jelaskan alasannya, lalu buat preview kreatif. Preset boleh dipakai bila cocok.
 - **Terpandu:** tanyakan paling banyak tiga hal sederhana (`pertanyaan_terpandu` dari `mof arah pilih`), tampilkan satu frame contoh.
 - **Lanjutan:** pengguna menentukan kamera, warna, dan teks sendiri. Tulis berkas arah sesuai permintaannya.
 
