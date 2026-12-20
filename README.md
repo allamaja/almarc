@@ -8,6 +8,24 @@ An AI-agnostic framework for creative media planning, production, and quality co
 
 A communications team may know its audience and message before it has a storyboard, a motion designer or a working video toolchain. ALMARC helps an AI agent turn that brief into creative choices, coordinate production tools, show a preview and carry a revision through to delivery. The user decides the direction, approves installations and reviews the result. A renderer handles one stage of that process.
 
+## What is ALMARC?
+
+ALMARC is a framework that helps the AI you already use become a media production partner. It is not a standalone video editor, and you do not need to learn a new interface. Its skill teaches the AI how to work; its toolkit provides production utilities; its rendering backends create the video.
+
+## Which AI should I use?
+
+Start with the AI you already have. You do not need to use a particular model or install a new app just to try ALMARC.
+
+| Where you use AI | Recommendation | What to expect |
+|---|---|---|
+| Codex, Claude Code, Antigravity, or Gemini CLI | Recommended for a first full production test | Agents with files and command access can prepare the toolkit and try rendering if the required tools are available. |
+| ChatGPT or Claude in a browser/cloud workspace with code execution | Worth trying, especially if you prefer working in the browser | The agent can potentially set up and render in its own cloud environment; available tools, permissions, and limits vary. |
+| Gemini in a browser or another chat-only AI | Useful for research, scripts, creative direction and storyboards | It may prepare a production handoff; rendering depends on whether the session actually has the required execution tools. |
+
+A browser is not automatically limited to chat, and a coding agent does not automatically have every rendering tool. Ask the AI to check its own environment first. For video rendering ALMARC needs a usable Python and FFmpeg/FFprobe environment; Remotion is optional and has additional requirements.
+
+The framework supports three practical paths: **creative planning only**, **cloud production where tools permit**, and **full production in an execution-capable workspace**. These are usage paths, not certified platform compatibility. The early pilot has not yet established end-to-end compatibility across all of the named AI products or cloud environments.
+
 ## Start with one message
 
 Paste this into your AI agent. You can add your audience or creative brief in the same message, in any language.
