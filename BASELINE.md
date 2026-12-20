@@ -12,3 +12,36 @@ Agent-first onboarding check (Windows): project-scoped Skills CLI copy into Code
 A participant reported running ALMARC in Gemini Task on Linux cloud with Python and FFmpeg, without Remotion. They preferred the agent's custom 2D animation to the starter's static preview. This was one user's comparison in one environment.
 
 In a separate Windows workflow check, the brief asked volunteers to put paper in the paper bin. With no supplied assets, Python drew a folded sheet and a matching bin icon; FFmpeg encoded a silent 4-second portrait preview (360 x 640, 24 fps). ALMARC QC found 96 expected frames, no black frames and holds at the opening and end. Inspection of three frames showed the sheet approaching and disappearing behind the rim. The end pose could be shortened; normal-speed pacing and audience comprehension still need human review. This check covered a custom preview and QC. Project packaging and recovery were not exercised. All 23 skill tests passed with FFmpeg available.
+
+## Early user production pilot — 2026-12-20
+
+**Evidence level: observational, not a controlled benchmark.** Three early users shared five outputs within roughly two hours of one another. Two reported using Claude, including one who worked from a phone; the third user's AI environment was not confirmed. The repository revision, exact model versions, execution environments and rendering paths were not recorded.
+
+A separate review inspected nine sampled still frames from each shared video and read its media metadata using FFprobe. All five were portrait videos at 30 fps. The following descriptions are anonymized; original media, private conversations, personal names and organizational details are not published.
+
+| Use case | Duration | Shared file dimensions | Audio stream | Observable result |
+|---|---:|---|---|---|
+| Framework promotion | 12 s | 1080 × 1920 | Present | Typographic motion-graphics sequence explaining a workflow |
+| Service advertisement | 30 s | 1080 × 1920 | Present | Product imagery, structured sales messages and call to action |
+| Seasonal greeting | 15 s | 720 × 1280 | Absent | Illustrated scenes and greeting typography |
+| Accounting explainer | 25 s | 1080 × 1920 | Absent | Visual comparison of two accounting concepts using timelines and icons |
+| Editing supplied phone footage | 22.6 s | 478 × 850 | Present | Live-action footage with captions and a designed closing card |
+
+The dimensions describe the shared copies, not necessarily the original renders. Audio stream presence does not establish audio quality, provenance or synchronization. Still-frame inspection does not establish normal-speed pacing, motion quality or audience comprehension. The media were not rerendered, and ALMARC QC, asset permissions, factual claims, project recovery, or backend conformance were not independently verified for these outputs.
+
+### User-reported experience
+
+- One user reported completing the service advertisement from a short brief in approximately 12 minutes, including researching images. This is a self-reported total production time, not an instrumented time to first preview.
+- One user reported that the AI offered to add music after a silent preview, but did not pursue that step. Another reported difficulty adding sound.
+- The phone-footage example was reported as an edit of supplied footage, rather than generated video.
+- Users reported satisfaction with results from simple prompts, and colleagues expressed interest in learning the workflow together.
+
+### Implications and next pilot priorities (proposed)
+
+- **Preserve simple entry:** allow a brief in everyday language and let the agent choose a production method, subject to approvals. Do not turn the capability registry into a mandatory technical questionnaire.
+- **Audio guidance:** clarify whether the user wants silence, existing audio, narration, music or sound effects; suggest the lowest-friction available and authorized path, including user recordings or approved speech synthesis when actually available. Respect locked narration, asset rights and installation approvals. Distinguish intentional silence from failed audio production. Verify by listening when possible, not just by detecting a stream.
+- **Capability-aware production:** use the existing [production capability registry](mof-dev/docs/production-capabilities.md) and record actual environment, method, setup/preview times and fallback attempts. No token savings are established by this pilot.
+- **Research and supplied media:** retain source/rights records, verify marketing and educational claims before release, and support editing existing footage as well as asset-free creative previews. Obtain permission before sharing identifiable media or examples publicly.
+- **Measure adoption and reproducibility:** capture the exact commit, agent/model (if known), mobile/browser/local or cloud context, first preview time, requested revision, audio intent and outcome, and whether help was needed. Compare matched briefs with and without ALMARC in the same environment before attributing quality or efficiency gains to the framework.
+
+These cases indicate diverse early usage and interest, not certified platform compatibility, a causal improvement over unaided agents, advertising effectiveness, or production readiness. Treat proposed priorities as candidates for small, evidence-led changes; preserve the existing audited baseline and agent-first onboarding.
