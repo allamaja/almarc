@@ -72,6 +72,7 @@ def main():
     measure = sub.add_parser("ukur", help="Ukur durasi dan stream berkas media, bandingkan dengan target")
     measure.add_argument("media", type=Path, nargs="+")
     measure.add_argument("--target", help="Durasi target dalam detik")
+    measure.add_argument("--jeda", type=float, metavar="MARGIN_DETIK", help="Analisis jeda audio dan usulkan in/out dengan margin, tanpa memotong")
     conf = sub.add_parser("conformance", help="Uji backend render terhadap kontrak 0.1")
     conf.add_argument("--backend", default="ffmpeg")
     sub.add_parser("lingkungan", help="Laporan kemampuan mesin dan langkah pemasangan yang perlu persetujuan (hanya membaca)")
@@ -111,7 +112,7 @@ def main():
     if args.command == "ukur":
         from .ukur import ukur
         try:
-            result = ukur(args.media, args.target)
+            result = ukur(args.media, args.target, args.jeda)
         except (ValueError, OSError, KeyError) as exc:
             print(json.dumps({"error": str(exc)}, ensure_ascii=True))
             return 1

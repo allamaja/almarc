@@ -47,3 +47,5 @@ The dimensions describe the shared copies, not necessarily the original renders.
 These cases indicate diverse early usage and interest, not certified platform compatibility, a causal improvement over unaided agents, advertising effectiveness, or production readiness. Treat proposed priorities as candidates for small, evidence-led changes; preserve the existing audited baseline and agent-first onboarding.
 
 [Imported-footage P0 check](mof-dev/docs/p0-footage-check.md) records the synthetic silent and keep-source briefs, overlay review, matched production timings and limits of the comparison.
+
+[Optional pause review](mof-dev/docs/p1-pause-review.md) records source-range suggestions, the source-offset audit, and matched full-preview timings.

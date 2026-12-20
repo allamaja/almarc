@@ -22,6 +22,11 @@ Catat **audio** (stream ada/tidak; sudah didengar atau belum) terpisah dari **na
 
 Jalur footage `compose` membuat gambar tanpa audio sumber, lalu mencampur stem proyek. Untuk suara asli, petakan stream eksplisit di jalur kustom, pertahankan sinkronisasi dan periksa hasil decode terhadap sumber pada interval yang dipakai. Atau siapkan handoff. `--no-music` hanya meniadakan musik. Periksa master memakai `qc-master` dengan profil sesuai intent; keberadaan stream saja belum membuktikan dialog utuh atau enak didengar.
 
+### Bila perlu meninjau jeda
+Pada salinan kerja, `python -B -m mof ukur klip.mp4 --jeda 0.25` menambahkan daftar interval audio rendah (detik) serta satu usulan rentang sumber dengan margin 0,25 detik. Margin dapat diganti. Jeda di tengah tetap utuh. Gunakan metadata biasa tanpa opsi ini untuk inventaris rutin. Gunakan kembali laporan selama sumber dan margin sama.
+
+Usulan tepi berdasar level audio bisa mencakup napas, dialog pelan atau momen visual penting. Dengarkan dan lihat sekitar batas yang diusulkan bila memungkinkan. Untuk VO terkunci atau klip berdialog, minta persetujuan titik persis sebelum mengedit salinan. Tanpa audio, dengan beberapa stream audio, durasi tidak selaras, atau seluruh track senyap, tidak ada rentang yang diusulkan. Nilai null juga bisa berarti tepi sudah sesuai. `compose` tidak mengonsumsi usulan ini.
+
 ## Informasi yang harus persis
 Bila ada angka, URL, logo resmi atau instruksi presisi, ambil dari sumber yang disetujui. Pisahkan dari gambar generatif, simpan teks/logo dan perintah overlay yang bisa dirender ulang. Periksa satu still sebelum render mahal: cocokkan isi dengan acuan, lihat ukuran baca, tepi kanvas, wajah/tangan dan unsur utama yang perlu terlihat. Cek kembali bagian yang berubah setelah revisi. Cukup tinjau manual; jika tidak bisa melihat, tandai untuk peninjau.
 

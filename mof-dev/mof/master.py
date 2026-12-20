@@ -29,17 +29,24 @@ def probe(media, *args):
     return json.loads(run("ffprobe", "-v", "error", *args, "-of", "json", media).stdout)
 
 
+SILENCE_FILTER = "silencedetect=n=-50dB:d=0.5"
+
+
+def silence_events(log):
+    return re.findall(r"silence_(start|end): ([\d.eE+-]+)", log)
+
+
 def measure_audio(media, stream):
     log = run("ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-i", media,
               "-map", f"0:{stream['index']}", "-af",
-              "silencedetect=n=-50dB:d=0.5,loudnorm=print_format=json",
+              SILENCE_FILTER + ",loudnorm=print_format=json",
               "-f", "null", "-").stderr
     match = re.search(r'\{\s*"input_i".*?\}', log, re.S)
     if not match:
         raise ValueError("Hasil loudness tidak tersedia.")
     levels = json.loads(match[0])
     return {"lufs": levels["input_i"], "true_peak_dbtp": levels["input_tp"],
-            "silence": re.findall(r"silence_(start|end): ([\d.eE+-]+)", log)}
+            "silence": silence_events(log)}
 
 
 def samples(data, fps):
