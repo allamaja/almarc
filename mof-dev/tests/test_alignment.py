@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 import unittest
 import tempfile
+import subprocess
+import sys
 from mof.alignment import align, expand, score
 
 BASE = Path(__file__).resolve().parents[1]/"examples"/"alignment"
@@ -87,6 +89,45 @@ class Alignment(unittest.TestCase):
         review = align(self.timeline, self.obs[:-1] + [crossing], "provided_words")["script_review"]
         self.assertEqual(review["outside_shots"], [crossing])
         self.assertEqual(review["status"], "needs_review")
+
+    def test_graphic_cue_evidence_is_conservative(self):
+        self.obs[0].update(source="manual", reviewed_by="fixture-reviewer")
+        self.obs[1]["source"] = "manual"
+        self.obs[4].update(source="manual", reviewed_by="fixture-reviewer")
+        cues = align(self.timeline, self.obs[:-1], collect_cues=True)["graphic_cues"]
+        self.assertEqual([c["timing_evidence"]["status"] for c in cues],
+                         ["human_confirmed", "needs_review", "asr_indicated", "asr_indicated",
+                          "needs_review", "asr_indicated", "estimated"])
+        self.assertEqual(cues[0]["timing_evidence"]["reviewed_by"], ["fixture-reviewer"])
+        self.assertTrue(all(c["cue_review"] is None for c in cues))
+        self.assertEqual(cues[-1]["start"], 4)
+        self.assertNotIn("graphic_cues", align(self.timeline, self.obs))
+
+    def test_zero_gap_has_no_renderable_interval(self):
+        obs = self.obs[:1] + self.obs[3:]
+        obs[0]["end"] = obs[1]["start"]
+        cues = align(self.timeline, obs, collect_cues=True)["graphic_cues"]
+        for cue in cues[1:3]:
+            self.assertEqual(cue["timing_evidence"]["status"], "unresolved")
+            self.assertEqual((cue["start"], cue["end"]), (None, None))
+
+    def test_cli_cue_edit_survives_reexport_and_occurrences_are_distinct(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "cues.json"
+            args = [sys.executable, "-B", "-m", "mof", "align-id", str(self.timeline),
+                    "--words", str(BASE / "words.json"), "--shot", "a", "--find", "hak", "--cue-grafis", str(path)]
+            cwd = BASE.parents[1]
+            result = subprocess.run(args, cwd=cwd, capture_output=True, check=True)
+            self.assertEqual(json.loads(result.stdout)["cue_count"], 2)
+            sheet = json.loads(path.read_text(encoding="utf8"))
+            self.assertEqual([c["word_index"] for c in sheet["cues"]], [2, 3])
+            cue = sheet["cues"][0]
+            cue.update(graphic="Judul baru", start=0.25)
+            self.assertEqual(cue["timing_evidence"]["start"], 0.51)
+            edited = json.dumps(sheet)
+            path.write_text(edited, encoding="utf8")
+            self.assertNotEqual(subprocess.run(args, cwd=cwd, capture_output=True).returncode, 0)
+            self.assertEqual(path.read_text(encoding="utf8"), edited)
 
     def test_empty_evidence(self):
         result = align(self.timeline,[])

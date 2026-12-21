@@ -29,6 +29,8 @@ Pada salinan kerja, `python -B -m mof ukur klip.mp4 --jeda 0.25` menambahkan daf
 
 Usulan tepi berdasar level audio bisa mencakup napas, dialog pelan atau momen visual penting. Dengarkan dan lihat sekitar batas yang diusulkan bila memungkinkan. Untuk VO terkunci atau klip berdialog, minta persetujuan titik persis sebelum mengedit salinan. Tanpa audio, dengan beberapa stream audio, durasi tidak selaras, atau seluruh track senyap, tidak ada rentang yang diusulkan. Nilai null juga bisa berarti tepi sudah sesuai. `compose` tidak mengonsumsi usulan ini.
 
+Bila grafis harus mengikuti kata tertentu, lihat [ekspor cue grafis](../../docs/graphic-cues.md).
+
 ## Informasi yang harus persis
 Bila ada angka, URL, logo resmi atau instruksi presisi, ambil dari sumber yang disetujui. Pisahkan dari gambar generatif, simpan teks/logo dan perintah overlay yang bisa dirender ulang. Periksa satu still sebelum render mahal: cocokkan isi dengan acuan, lihat ukuran baca, tepi kanvas, wajah/tangan dan unsur utama yang perlu terlihat. Cek kembali bagian yang berubah setelah revisi. Cukup tinjau manual; jika tidak bisa melihat, tandai untuk peninjau.
 

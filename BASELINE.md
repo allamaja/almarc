@@ -51,3 +51,5 @@ These cases indicate diverse early usage and interest, not certified platform co
 [Optional pause review](mof-dev/docs/p1-pause-review.md) records source-range suggestions, the source-offset audit, and matched full-preview timings.
 
 [Opt-in script completeness review](mof-dev/docs/script-review.md) includes saved word evidence, offline ASR on synthetic speech and noise, and human-review limits.
+
+[Editable narration cues](mof-dev/docs/graphic-cues.md) separates source timing evidence from display timing and records a frame-verified custom-render check.

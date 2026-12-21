@@ -37,6 +37,7 @@ def main():
     evidence.add_argument("--words", type=Path)
     evidence.add_argument("--audio", type=Path)
     aligner.add_argument("--cek-naskah", action="store_true", help="Bandingkan teks per shot dengan bukti kata; tandai bagian untuk ditinjau")
+    aligner.add_argument("--cue-grafis", type=Path, metavar="JSON_BARU", help="Ekspor cue grafis editable ke berkas JSON baru")
     aligner.add_argument("--model", type=Path)
     aligner.add_argument("--shot", help="ID shot untuk mencari kata")
     aligner.add_argument("--find", help="Cari semua kemunculan token utuh pada shot")
@@ -194,12 +195,28 @@ def main():
                 elif args.audio:
                     words = recognize(args.audio,args.model)
                 kind = "local_asr" if args.audio else "provided_words" if args.words else "none"
-                result = align(args.timeline, words, kind if args.cek_naskah else None)
+                result = align(args.timeline, words, kind if args.cek_naskah else None,
+                               collect_cues=args.cue_grafis is not None)
                 if args.find is not None or args.shot is not None:
                     if not args.find or args.shot not in {b["id"] for b in result["beats"]}:
                         parser.error("Gunakan --find dengan --shot yang ada pada timeline.")
                     result["matches"] = [w for w in result["words"] if w["shot"] == args.shot
                                          and key(w["text"]) == key(args.find)]
+                if args.cue_grafis is not None:
+                    cues = result.pop("graphic_cues")
+                    if args.find is not None:
+                        cues = [c for c in cues if c["shot"] == args.shot and key(c["trigger"]) == key(args.find)]
+                    payload = dict(recording_id=result["recording_id"], time_unit="seconds", evidence=kind, cues=cues)
+                    content = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+                    with args.cue_grafis.open("x", encoding="utf-8") as target:
+                        try:
+                            target.write(content)
+                            target.flush()
+                        except OSError:
+                            target.close()
+                            args.cue_grafis.unlink()
+                            raise
+                    result["cue_count"] = len(cues)
             print(json.dumps(result,indent=2,ensure_ascii=True))
         except (ImportError, OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
             print(json.dumps({"error": str(exc)}))

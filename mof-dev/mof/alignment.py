@@ -111,7 +111,7 @@ def review_shot(beat, display, positions, candidates, origins, matcher, evidence
     return dict(shot=beat["id"], status=status, differences=differences if display and origins else [])
 
 
-def align(timeline, evidence, review_kind=None):
+def align(timeline, evidence, review_kind=None, *, collect_cues=False):
     issues = validate(timeline)["errors"]
     if issues:
         raise ValueError(str(issues))
@@ -128,6 +128,7 @@ def align(timeline, evidence, review_kind=None):
         last = end
     beats, result = [], []
     reviews = []
+    cue_evidence = {}
     unused = {id(w): w for w in evidence} if review_kind else None
     for shot in data["shots"]:
         start,end = interval(shot)
@@ -170,6 +171,17 @@ def align(timeline, evidence, review_kind=None):
                 continue
             group = candidates[origins[lo]:origins[hi]+1]
             source = "manual" if any(w.get("source")=="manual" for w in group) else "recognized"
+            if collect_cues:
+                reviewers = [w.get("reviewed_by") for w in group]
+                confirmed = all(w.get("source") == "manual" and isinstance(who, str) and who.strip()
+                                for w, who in zip(group, reviewers))
+                if confirmed:
+                    timing = dict(status="human_confirmed", reviewed_by=sorted({who.strip() for who in reviewers}))
+                elif any(w.get("source") == "manual" for w in group):
+                    timing = dict(status="needs_review")
+                else:
+                    timing = dict(status="asr_indicated")
+                cue_evidence[(shot["id"], i + 1)] = timing
             anchors[i] = (group[0]["start"],group[-1]["end"],source)
         previous, left = -1,start
         for i,(right,stop,source) in [*anchors.items(),(len(words),(end,end,None))]:
@@ -186,6 +198,16 @@ def align(timeline, evidence, review_kind=None):
     counts = Counter(w["source"] for w in result)
     report = dict(recording_id=data["recording_id"], duration_seconds=beats[-1]["end"], beats=beats,
                 words=result, counts=dict(counts), estimated_percent=100*counts["estimated"]/len(result) if result else 0)
+    if collect_cues:
+        report["graphic_cues"] = [
+            dict(shot=w["shot"], word_index=w["index"], trigger=w["text"], graphic=w["text"],
+                 start=w["start"] if w["source"] != "unresolved" else None,
+                 end=w["end"] if w["source"] != "unresolved" else None,
+                 cue_review=None,
+                 timing_evidence=dict(start=w["start"], end=w["end"],
+                                      **cue_evidence.get((w["shot"], w["index"]), {"status": w["source"]})))
+            for w in result
+        ]
     if review_kind:
         clear = bool(reviews) and all(s["status"] == "consistent_with_evidence" for s in reviews)
         status = "consistent_with_evidence" if clear and not unused else "needs_review"
