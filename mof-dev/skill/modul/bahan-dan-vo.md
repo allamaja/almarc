@@ -47,7 +47,7 @@ Alat tidak membuatnya otomatis. Tulis seperti ini (tanpa caption, jadi tidak per
  ]}
 ```
 
-Contoh ini 10 detik. Samakan `duration` dan `vo_duration_seconds` dengan VO terkunci. Aturan: shot berurutan tanpa celah, `start` dan `end` dalam detik, aset di dalam folder proyek. Klip lanskap diubah ke vertikal dengan memotong menurut `focus` (x dan y antara 0 dan 1). Bila klip lebih pendek dari shot-nya, render gagal dengan pesan jelas: pilih klip lain atau perpendek shot, jangan memperpanjang klip diam-diam.
+Contoh ini 10 detik. Samakan `duration` dan `vo_duration_seconds` dengan VO terkunci. Aturan: shot berurutan tanpa celah, `start` dan `end` dalam detik, aset di dalam folder proyek. Klip lanskap dipotong ke vertikal menurut `focus` shot (x, y 0–1), yang menang atas `camera.focus` arah visual. Klip lebih pendek dari shot-nya membuat render gagal: pilih klip lain atau perpendek shot, jangan memperpanjang klip diam-diam.
 
 ## Bila total klip lebih panjang dari video
 Contoh: enam klip 6 detik (36 detik) untuk video 30 atau 32 detik. Footage selalu diputar **dari awal** sumber, dan alat belum bisa memilih titik mulai di dalam klip. Panjang tiap shot menentukan seberapa banyak klip dipakai (dari awal sampai batas shot). Bagi durasi video ke shot (misalnya 32 detik dibagi enam shot) sehingga jumlahnya sama dengan `duration`, dan jelaskan kepada pengguna bahwa bagian akhir klip yang lebih panjang tidak terpakai. Bila pengguna ingin bagian tengah klip, katakan itu belum bisa dan minta klip dipotong lebih dulu dengan alat penyuntingan mereka. Gunakan urutan yang disepakati serta izin orang yang tampil (lihat `modul/hak-dan-etika.md`).
