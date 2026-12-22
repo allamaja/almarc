@@ -72,9 +72,15 @@ class Skill(unittest.TestCase):
                      "S2": ("SKILL.md", "modul/produksi-video.md", "modul/hak-dan-etika.md"),
                      "S3": ("SKILL.md", "modul/bahan-dan-vo.md", "modul/hak-dan-etika.md"),
                      "S4": ("SKILL.md", "modul/tanpa-eksekusi.md", "modul/hak-dan-etika.md"),
-                     "S5": ("SKILL.md", "modul/ganti-brand.md")}
+                     "S5": ("SKILL.md", "modul/ganti-brand.md"),
+                     "S6": ("SKILL.md", "modul/mulai-diskusi.md", "modul/arahan-sutradara.md", "modul/gaya.md")}
         for name, files in scenarios.items():
             self.assertLessEqual(size(*files), 12000, name)
+        # Creative knowledge is on demand: the standard production path never requires it.
+        for name in ("modul/produksi-video.md", "modul/hak-dan-etika.md", "modul/tanpa-eksekusi.md"):
+            text = (SKILL / name).read_text(encoding="utf-8")
+            self.assertNotIn("arahan-sutradara", text, name)
+            self.assertNotIn("modul/gaya.md", text, name)
         everything = sum(p.stat().st_size for p in SKILL.rglob("*.md"))
         self.assertLess(size(*scenarios["S2"]), everything)  # loading on demand reads less than loading all
 
