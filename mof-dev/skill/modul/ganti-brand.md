@@ -18,6 +18,10 @@ Bandingkan hasil dengan brand sebelumnya dan pastikan tidak terbawa:
 - persetujuan dan siapa yang menyetujui
 - klaim yang perlu dicek, KPI, tone, dan audiens
 - catatan hak aset
+- teks `caption` dan stem `audio` (VO, musik) di `project.json`
+
+## Memakai ulang linimasa untuk brand lain
+Gambar, warna, dan mode audio mengikuti profil brand (teruji: gambar brand B identik, apa pun folder proyek yang menyimpan linimasanya). Tetapi `caption` dan stem `audio` tinggal di `project.json`, bukan di profil, jadi ikut terbawa. Bila memakai ulang linimasa: salin `project.json` ke folder baru, ganti semua caption dan stem dengan milik brand baru (atau hapus), dan jangan menunjuk berkas di folder brand lama. Laporan render belum menyebut asal stem audio, jadi periksa sendiri. Profil tanpa peran aset yang dibutuhkan ditolak, tidak diisi dari brand lain.
 
 Tulis tiap elemen brand baru beserta asalnya (berkas dan bidang). Bila ada elemen yang kosong di profil baru, katakan kosong dan tanyakan, jangan diisi dari brand lama.
 

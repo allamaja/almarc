@@ -21,6 +21,11 @@ MEDIA = unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), 
 ENTRY_LIMIT, MODULE_LIMIT = 4096, 6144
 
 
+def content_size(path):
+    """Bytes of the text with LF line endings, so a Windows checkout (autocrlf) measures the same as the repository."""
+    return len(Path(path).read_text(encoding="utf-8").encode())
+
+
 def cli(*args):
     proc = subprocess.run([sys.executable, "-B", "-m", "mof", *map(str, args)], capture_output=True, encoding="utf-8", cwd=ROOT)
     return proc.returncode, (json.loads(proc.stdout) if proc.stdout.strip().startswith("{") else proc.stdout)
@@ -42,7 +47,7 @@ class Skill(unittest.TestCase):
         present = {p.name for p in (SKILL / "modul").glob("*.md")}
         self.assertEqual(listed, present)
         for name in present:
-            self.assertLessEqual((SKILL / "modul" / name).stat().st_size, MODULE_LIMIT, name)
+            self.assertLessEqual(content_size(SKILL / "modul" / name), MODULE_LIMIT, name)
         self.assertIn("skill/SKILL.md", (ROOT / "AGENTS.md").read_text(encoding="utf-8"))
 
     def test_every_command_in_the_skill_exists(self):
@@ -67,7 +72,7 @@ class Skill(unittest.TestCase):
         self.assertGreaterEqual(checked, 4)
 
     def test_reading_budget_per_scenario(self):
-        size = lambda *names: sum((SKILL / n).stat().st_size for n in names)
+        size = lambda *names: sum(content_size(SKILL / n) for n in names)
         scenarios = {"S1": ("SKILL.md", "modul/mulai-diskusi.md"),
                      "S2": ("SKILL.md", "modul/produksi-video.md", "modul/hak-dan-etika.md"),
                      "S3": ("SKILL.md", "modul/bahan-dan-vo.md", "modul/hak-dan-etika.md"),
@@ -81,7 +86,7 @@ class Skill(unittest.TestCase):
             text = (SKILL / name).read_text(encoding="utf-8")
             self.assertNotIn("arahan-sutradara", text, name)
             self.assertNotIn("modul/gaya.md", text, name)
-        everything = sum(p.stat().st_size for p in SKILL.rglob("*.md"))
+        everything = sum(content_size(p) for p in SKILL.rglob("*.md"))
         self.assertLess(size(*scenarios["S2"]), everything)  # loading on demand reads less than loading all
 
     def test_nothing_in_the_tool_installs_software(self):

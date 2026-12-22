@@ -97,3 +97,15 @@ These cases indicate diverse early usage and interest, not certified platform co
 | Discussion: "develop my book-donation idea, do not produce" | asks 2 questions | stays in discussion, asks 2 questions |
 
 **Limits:** one sample per cell, one model family, first turn only, agents knew they were simulating. The fact-brief case still waits instead of building a placeholder preview; that is a deliberate choice, not a measured optimum. No time-to-preview, render quality or token measurement was made, and no savings are claimed.
+
+## Production variants (brand, partner) — 2026-12-22
+
+**Question (issue 1, P2):** can one timeline be reused for another brand without carrying anything over? **Method:** two synthetic projects from `mof baru --intake` (brand-kebun, voice mode; brand-literasi, silent mode), same two shots; rendered project A with brand A, project A with brand B, project B with brand B, and project B with brand A (FFmpeg backend, Windows 10, FFmpeg 9.1, 720x1280, 10 fps).
+
+**Observed:** (1) The picture follows the brand profile and direction only: frame 5 of "project A + brand B" is byte-identical to "project B + brand B" and differs from "project A + brand A". (2) A brand profile that lacks a required asset role is refused with an error, not filled from another brand. (3) Captions and audio stems live in `project.json`, not in the profile, so they travel with the project folder: rendering brand B's project with brand A's voice-mode profile produced an audio stream from B's `vo.wav`, and the render report does not name the stems used. (4) Container metadata carries no brand name, so output files cannot be audited for brand from the file alone.
+
+**Change:** `modul/ganti-brand.md` gains a short section on reusing a timeline (copy `project.json`, replace captions and stems, never point at another brand's folder) and one more leak-checklist line. `tests/test_varian.py` (two tests, skipped without FFmpeg) locks in observations 1 and 2. No CLI, schema, report format or dependency changed.
+
+**Test infrastructure fix:** the reading-budget and module-size tests measured bytes on disk, so a Windows checkout with `core.autocrlf` (CRLF) exceeded the 12,000-byte budget (S6: 12,011 on disk vs 11,897 as committed) although the content was within it. They now measure LF-normalised content. No threshold changed.
+
+**Not done, candidates:** an additive `audio_sources` field in the compose report, and a read-only leak check comparing a render's inputs against the previous brand's tokens. Neither is implemented; both touch the report contract or add CLI surface, which needs a decision. Language variants (captions and VO in another language) need a separate `project.json` today and were not tested beyond that reading of the code. Only synthetic assets and the FFmpeg backend were used; the Remotion backend was not exercised.
