@@ -80,3 +80,20 @@ These cases indicate diverse early usage and interest, not certified platform co
 **Verification (Windows 10, Python 3.12.10, FFmpeg 9.1, Remotion not installed):** baseline commit b070a16: 87 tests, OK, two Remotion tests skipped. Integrated branch: 87 tests, OK, same two skipped. The Linux baseline's audio-recovery failure and mixed-media preview error did not reproduce on this Windows machine; whether they still occur on Linux was not re-tested. No thresholds were changed.
 
 **Not yet verified:** agent behaviour with the new modules across different AI products, effect on questions asked and time to preview, any Indonesian reader's response to the caption estimates. **Next candidates (not started):** a read-time check, rhythm and script-alignment checks, a compact pilot comparing the same briefs before and after on at least three agents.
+
+## Run-first rule for simple requests — 2026-12-22
+
+**Finding (simulation, first turn only):** on the merged integration (3208e90) an agent given "Make a 15-second ad with animation and music" read four skill files and waited with 2–3 questions, as did the parent commit. The "ask purpose and audience" step in `mulai-diskusi.md` applied to every open request, and a request for a real-world fact brief (a foundation profile with a donation account number) skipped `mulai-diskusi.md` entirely because the skill table routes "make a video" to the production modules.
+
+**Change:** `mulai-diskusi.md` gains a short "run first when the request is already enough" rule: state the assumption in one sentence, label placeholders ("Produk Contoh") instead of inventing facts, build the preview, and ask only when a real-world fact, a person or child in user material, or locked VO/footage is involved (one question). A user who says they do not know or care about purpose and audience counts as having answered. The same rule is condensed into step 2 of `produksi-video.md`, where "make a video" requests actually land; there, a user who says they do not know or care about purpose and audience counts as having answered. Discussion requests and "do not produce yet" are unchanged. No threshold, dependency or tool changed; all reading scenarios stay under 12,000 bytes (S2 11,988, S6 under the limit by a few bytes).
+
+**Result (n=1 per cell, Claude subagents reading the skill, no rendering; behaviour in real sessions may differ):**
+
+| Brief | Before | After |
+|---|---|---|
+| 15-second ad, animation and music | waits, 2 questions | proceeds, 0 questions, "Produk Contoh", assumptions stated |
+| "Something cool, just for fun, I don't know the audience" | proceeds, 0 questions | proceeds, 0 questions |
+| Foundation profile with real program and bank account | waits, 3 questions, never read `mulai-diskusi` | waits, 1 question for the facts that must not be invented, audience stated as an assumption |
+| Discussion: "develop my book-donation idea, do not produce" | asks 2 questions | stays in discussion, asks 2 questions |
+
+**Limits:** one sample per cell, one model family, first turn only, agents knew they were simulating. The fact-brief case still waits instead of building a placeholder preview; that is a deliberate choice, not a measured optimum. No time-to-preview, render quality or token measurement was made, and no savings are claimed.
