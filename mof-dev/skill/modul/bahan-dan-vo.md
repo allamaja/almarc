@@ -32,7 +32,7 @@ Usulan tepi berdasar level audio bisa mencakup napas, dialog pelan atau momen vi
 Bila grafis harus mengikuti kata tertentu, lihat [ekspor cue grafis](../../docs/graphic-cues.md).
 
 ## Informasi yang harus persis
-Bila ada angka, URL, logo resmi atau instruksi presisi, ambil dari sumber yang disetujui. Pisahkan dari gambar generatif, simpan teks/logo dan perintah overlay yang bisa dirender ulang. Periksa satu still sebelum render mahal: cocokkan isi dengan acuan, lihat ukuran baca, tepi kanvas, wajah/tangan dan unsur utama yang perlu terlihat. Cek kembali bagian yang berubah setelah revisi. Cukup tinjau manual; jika tidak bisa melihat, tandai untuk peninjau.
+Bila ada angka, URL, logo resmi atau instruksi presisi, ambil dari sumber yang disetujui. Pisahkan dari gambar generatif, simpan teks/logo dan perintah overlay yang bisa dirender ulang. Periksa satu still sebelum render mahal: cocokkan isi dengan acuan, lihat ukuran baca, tepi kanvas, wajah/tangan dan unsur utama yang perlu terlihat. Catat fakta tampil di `fakta.md` (`docs/fakta-tampil.md`); hanya manusia yang menandainya dikonfirmasi; revisi membatalkannya. Cukup tinjau manual; jika tidak bisa melihat, tandai untuk peninjau.
 
 ## Menyusun `project.json` dari klip
 Alat tidak membuatnya otomatis. Tulis seperti ini (tanpa caption, jadi tidak perlu `--brand`):
