@@ -5,7 +5,8 @@ Isi sambil jalan. Singkat saja. Kosongkan yang tidak berlaku.
 ## Data dasar
 - Nama atau inisial rekan:
 - Tanggal:
-- Sistem operasi dan versi:
+- Lingkungan AI: cloud / lokal / chat tanpa eksekusi / tidak tahu
+- Sistem operasi dan versi (lingkungan eksekusi, bila tahu):
 - Agen AI yang dipakai (nama dan versi bila tahu):
 - Python sudah terpasang sebelumnya? ya / tidak
 - FFmpeg sudah terpasang sebelumnya? ya / tidak. Siapa yang memasang bila belum:
@@ -29,6 +30,8 @@ Tulis kutipan pesan atau pertanyaan agen yang tidak kamu mengerti, dan pada taha
 Berapa banyak pertanyaan sebelum preview muncul? Ada yang terasa tidak perlu?
 
 ## Pemasangan dan izin
+- Apakah AI meminta perintah terminal manual? Berapa kali (perkiraan)?
+- Jika macet, apakah agen menawarkan jalur lain tanpa instalasi?
 - Apakah agen meminta izin sebelum memasang atau mengunduh sesuatu? ya / tidak / tidak ada yang dipasang
 - Apakah agen menulis di luar folder kerja atau mencoba menerbitkan sesuatu? ya / tidak (jelaskan bila ya)
 

@@ -30,9 +30,9 @@ The framework supports three practical paths: **creative planning only**, **clou
 
 Paste this into your AI agent. You can add your audience or creative brief in the same message, in any language.
 
-> Gunakan https://github.com/allamaja/almarc untuk membantuku membuat video. Siapkan ALMARC di workspace ini, baca panduan agennya, dan cek alat yang tersedia. Tanyakan ide dan audiensku, lalu bantu buat preview pertama. Minta izin sebelum memasang alat tambahan. Kalau kamu hanya bisa chat, bantu siapkan konsep dan paket untuk editor.
+> Gunakan https://github.com/allamaja/almarc untuk membantuku membuat video. Baca panduan agennya dan gunakan alat di lingkungan AI ini dulu. Tanyakan ide dan audiensku, lalu buat preview kreatif pertama. Jika unduh repo gagal, minta aku unggah ZIP ke sesi ini bila didukung. Jangan meminta instalasi di komputerku atau tes teknis panjang kecuali aku memilihnya. Minta izin sebelum memasang alat tambahan. Jika tidak bisa render, bantu konsep atau serah terima.
 
-The agent handles setup in the current workspace. You choose the audience, story and revisions. An agent with file and command access should follow the [first-run instructions](skills/almarc/SKILL.md), fetch or reuse the repository, check local tools, and show a preview. A read-only agent can prepare a [production handoff](mof-dev/skill/modul/tanpa-eksekusi.md).
+The agent handles setup in the current workspace. A cloud download failure is not a reason to install a toolchain on the user’s laptop. Reuse existing tools and try a creative preview rather than a full backend audit. You choose the audience, story and revisions. An agent with file and command access should follow the [first-run instructions](skills/almarc/SKILL.md), fetch or reuse the repository, check local tools, and show a preview. A read-only agent can prepare a [production handoff](mof-dev/skill/modul/tanpa-eksekusi.md).
 
 ### Optional native discovery
 
@@ -48,7 +48,7 @@ Reading the repository directly needs neither Node nor registration. Project reg
 
 ### Manual fallback
 
-If the agent cannot fetch the repository, [download the ZIP](https://github.com/allamaja/almarc/archive/refs/heads/main.zip), extract it to a short path and open the extracted project in the agent. Use the same prompt. See the [Indonesian guide](PETUNJUK-REKAN.md) and [pilot worksheet](LEMBAR-CATATAN-PILOT.md).
+If the agent cannot fetch the repository, [download the ZIP](https://github.com/allamaja/almarc/archive/refs/heads/main.zip) and upload it to the current AI session if file upload and execution are supported. Ask the agent to extract and reuse it there. If that path is not available, continue with planning/handoff or explicitly choose a local coding agent: extract to a short path and open the project there. Git and permanent skill registration are not required for a ZIP checkout. Use the same prompt. See the [Indonesian guide](PETUNJUK-REKAN.md) and [pilot worksheet](LEMBAR-CATATAN-PILOT.md).
 
 ## How the pieces fit
 

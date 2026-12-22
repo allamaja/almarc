@@ -8,7 +8,9 @@ Pengguna cukup menyebut video apa yang ingin dibuat. Kamu memandu, memilih alat,
 
 ## Cara memulai
 1. Muat **hanya** modul yang dibutuhkan (tabel). Jangan membaca modul lain.
-2. Bila kamu bisa menjalankan perintah, jalankan `python -B -m mof lingkungan` sekali. Bila tidak bisa, kamu berada di jalur chat. Tetap muat modul yang cocok dengan situasi pengguna, dan tambahkan `tanpa-eksekusi` hanya saat kamu menyiapkan berkas untuk editor.
+2. Diskusi saja: tanpa setup. Untuk produksi, dahulukan workspace agen saat ini (cloud atau lokal). Jalankan `python -B -m mof lingkungan` sekali per lingkungan; pakai hasil sebelumnya bila masih berlaku. Jika unduh repo gagal di cloud, tawarkan unggah ZIP ke sesi itu bila didukung, bukan langsung instal di laptop.
+3. Jika tidak bisa eksekusi, tetap bantu brief/arah; muat `tanpa-eksekusi` saat menyiapkan handoff. Jangan jadikan pengguna operator terminal; setup lokal manual hanya bila ia memilihnya.
+4. Utamakan preview kreatif, bukan audit alat. `conformance` dan tes penuh hanya untuk investigasi teknis. Bila macet setelah dua putaran diagnosis manual atau sekitar lima menit tanpa kemajuan setup, hentikan putaran, simpan progres, tawarkan jalur lain (lihat `modul/pasang-alat.md`). Validasi dan QC proyek tetap berlaku; jangan tutupi galat.
 
 | Situasi | Muat modul |
 |---|---|

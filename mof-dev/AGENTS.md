@@ -2,7 +2,7 @@
 
 **Mulai dari `skill/SKILL.md`.** Berkas itu memuat aturan inti dan tabel modul. Muat hanya modul yang dibutuhkan. `README.md` dan `docs/` adalah rujukan: buka hanya bila skill menyebutnya atau kamu butuh rincian tertentu. Dokumen di bawah adalah panduan fasilitator pendamping.
 
-Mulai dengan tujuan dan bahan paling matang. Gunakan hanya profil yang dipilih untuk permintaan saat ini. Saat pindah brand, baca profil baru dari awal dan kosongkan daftar aset, kanal, audio serta preferensi sebelumnya.
+Mulai dengan tujuan dan bahan paling matang. Utamakan preview dengan alat yang sudah tersedia; jangan jadikan pengguna operator terminal atau menjalankan audit backend sebagai syarat onboarding. Gunakan hanya profil yang dipilih untuk permintaan saat ini. Saat pindah brand, baca profil baru dari awal dan kosongkan daftar aset, kanal, audio serta preferensi sebelumnya.
 
 Catatan folder: dokumen MOF dan MRI serta tool yang disebut di bawah (Drive, Canva, Metricool, vidIQ, GitHub) tidak disertakan di folder ini. Itu hanya rujukan konsep. Alat yang tersedia di sini adalah perintah `mof` pada README. Jangan memasang alat, menghubungkan akun, atau menerbitkan tanpa persetujuan pengguna. Catat hak setiap aset di `rights.json` sebelum menyerahkan master (lihat `docs/rights.md`).
 

@@ -80,4 +80,4 @@ def laporan():
                 browser=browser_state(), pillow=importlib.util.find_spec("PIL") is not None,
                 hyperframes_di_PATH=present("hyperframes"),
                 bisa=bisa, belum=belum, opsional=optional, perlu_persetujuan=perlu,
-                catatan="Laporan ini hanya membaca. Tidak ada yang dipasang. Setiap perintah di perlu_persetujuan dijalankan manusia setelah menyetujui.")
+                catatan="Laporan ini hanya membaca lingkungan Python saat ini; tidak membuktikan render berhasil. Tidak ada yang dipasang. Pilih hanya alat yang diperlukan untuk brief dan minta persetujuan sebelum memasang; daftar ini bukan tugas instalasi.")

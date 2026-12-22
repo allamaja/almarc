@@ -92,6 +92,19 @@ class Skill(unittest.TestCase):
 
 
 class Lingkungan(unittest.TestCase):
+    def test_doctor_video_points_to_preview_not_audit(self):
+        with mock.patch.object(doctor, "probe", return_value={"status": "tersedia"}):
+            report = doctor.doctor("video", ROOT)
+        self.assertIn("preview singkat sesuai brief", report["berikutnya"])
+        self.assertIn("Kemampuan render belum diuji", report["berikutnya"])
+        self.assertIn("hanya untuk investigasi teknis", report["berikutnya"])
+        self.assertEqual(report["alat"]["node"]["status"], "tidak diperlukan")
+
+    def test_doctor_video_missing_tools_offers_handoff_before_install(self):
+        with mock.patch.object(doctor, "probe", return_value={"status": "tidak ada"}):
+            report = doctor.doctor("video", ROOT)
+        self.assertIn("handoff", report["berikutnya"])
+        self.assertIn("minta izin sebelum memasang", report["berikutnya"])
     def test_browser_on_linux_path_without_launch(self):
         with mock.patch.object(doctor.sys, "platform", "linux"), mock.patch.object(
             doctor.shutil, "which", side_effect=lambda name: "/bin/google-chrome" if name == "google-chrome" else None

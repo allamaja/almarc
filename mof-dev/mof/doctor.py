@@ -53,9 +53,11 @@ def doctor(task, project):
                   konteks="Proses Python saat ini", alat=tools)
     advice = "Lanjutkan dengan pertanyaan editorial dan sumber yang tersedia."
     if task == "video":
-        advice = "Uji satu klip lokal dengan ffprobe sebelum QC."
+        advice = ("Alat video terdeteksi; coba preview singkat sesuai brief dengan alat yang ada. "
+                  "Uji klip sumber bila relevan. Kemampuan render belum diuji; conformance penuh hanya untuk investigasi teknis.")
         if any(tools[name]["status"] != "tersedia" for name in required):
-            advice = "Periksa FFmpeg di https://ffmpeg.org/download.html dengan izin pengelola perangkat. Alat gratis. Alternatifnya serahkan klip untuk QC. Setelah setup jalankan doctor lagi."
+            advice = ("Pakai alat produksi lain yang tersedia atau siapkan handoff. Jika FFmpeg diperlukan, "
+                      "lihat https://ffmpeg.org/download.html dan minta izin sebelum memasang di lingkungan eksekusi yang dipilih.")
     if task == "remotion":
         manifest = project / "package.json"
         try:

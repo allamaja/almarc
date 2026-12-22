@@ -5,7 +5,10 @@ Dipakai bila kamu tidak bisa menjalankan perintah, menulis berkas, atau merender
 ## Katakan dulu, dengan jujur
 Kamu tidak bisa merender atau memeriksa hasil. Yang bisa kamu siapkan adalah berkas teks dan daftar perintah untuk editor di komputer yang punya alat (Python 3.9+, FFmpeg). Semua yang kamu tulis adalah draf yang belum diverifikasi.
 
-## Empat berkas teks (salin ke folder proyek)
+## Pilihan hasil
+Dahulukan hasil yang diminta: brief, naskah, storyboard atau arah visual. Jangan memaksa pengguna membuat folder, menyalin banyak kode, memasang alat atau membuka terminal. Tawarkan paket editor lengkap hanya bila produksi akan dilanjutkan di lingkungan lain dan pengguna menginginkannya. Jika hambatan hanya unduhan repo di workspace cloud yang bisa eksekusi, coba unggah ZIP ke workspace itu dahulu.
+
+## Empat berkas teks (untuk editor, bila diminta)
 Tulis isinya lengkap, bukan hanya garis besar.
 
 1. `project.json`
@@ -34,7 +37,7 @@ Gerak halus: tambahkan `"drift": {"zoom_to": 1.12}` di `camera` dan `"reveal": "
 
 4. `rights.json`: satu entri per gambar, `status` `perlu-tinjauan` sampai pengguna menyatakan izinnya (lihat `modul/hak-dan-etika.md`).
 
-## Perintah untuk editor
+## Perintah untuk editor (bukan tugas pengguna awam)
 Dari folder `mof-dev`: `python -B -m mof validate project.json --profile master`, lalu preview `compose ... --preview 0 30 --backend auto` dengan nama keluaran baru, lalu master, `qc-master`, dan `paket`. Tulis perintah dengan path lengkap atau jelaskan bahwa path perlu disesuaikan.
 
 ## Yang kamu katakan tentang status
