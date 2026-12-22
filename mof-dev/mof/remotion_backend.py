@@ -14,7 +14,7 @@ import tempfile
 from pathlib import Path
 
 from .audio import stream
-from .composition import deliver, overlay_boxes, plan, shot_source
+from .composition import deliver, overlay_boxes, plan, shot_focus, shot_source
 from .creative import bounded, rgb, wrap_caption
 from .validation import frame, number
 
@@ -135,9 +135,7 @@ class RemotionBackend:
                 if source not in staged:
                     staged[source] = stage_file(source, public, len(staged))
                 start, end = (frame(number(shot[k]), fps) for k in ("start", "end"))
-                fx, fy = map(number, camera.get("focus", shot.get("focus", {}).get(layout, [0.5, 0.5])))
-                if not (0 <= fx <= 1 and 0 <= fy <= 1):
-                    raise ValueError("Titik fokus harus berada pada rentang 0–1.")
+                fx, fy = shot_focus(style, shot, layout)
                 item = dict(id=shot["id"], **{"from": int(start)}, duration=int(end - start), src=staged[source],
                             focus=[float(fx), float(fy)], zoom=zoom,
                             overlays=[dict(rect=[float(v) for v in box[:4]], color=box[4])

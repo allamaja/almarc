@@ -62,6 +62,19 @@ def overlay_boxes(shot, layout):
     return boxes
 
 
+def shot_focus(style, shot, layout):
+    """Crop focus (x, y) in 0–1 for one shot and orientation.
+
+    The shot's own focus for this orientation wins; the direction's camera.focus is the default for shots
+    that set none; the centre is the last resort. Shared by every backend so they cannot disagree.
+    """
+    own = shot.get("focus", {}).get(layout)
+    x, y = map(number, own if own is not None else style.get("camera", {}).get("focus", [0.5, 0.5]))
+    if not (0 <= x <= 1 and 0 <= y <= 1):
+        raise ValueError("Titik fokus harus berada pada rentang 0–1.")
+    return x, y
+
+
 def plan(project, output, layout, preview=None, brand=None, direction=None):
     """Validate a render request and return everything a backend needs. Raises ValueError on bad input."""
     errors = validate(project, profile="master")["errors"]
@@ -170,9 +183,7 @@ def render(project, output, layout, no_music=False, preview=None, brand=None, di
                 raise ValueError("Jenis sumber harus photo atau footage.")
             options = ["-loop","1","-framerate",fps] if kind=="photo" else []
             camera = style.get("camera",{})
-            x,y = map(number,camera.get("focus",shot.get("focus",{}).get(layout,[0.5,0.5])))
-            if not (0 <= x <= 1 and 0 <= y <= 1):
-                raise ValueError("Titik fokus harus berada pada rentang 0–1.")
+            x,y = shot_focus(style,shot,layout)
             zoom = bounded(camera.get("zoom",1),1,4)
             chain = [f"fps={fps}",f"scale={2*round(width*zoom/2)}:{2*round(height*zoom/2)}:force_original_aspect_ratio=increase",
                      f"crop={width}:{height}:(iw-ow)*{float(x)}:(ih-oh)*{float(y)}","setsar=1"]

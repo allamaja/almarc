@@ -91,7 +91,7 @@ Simpan project.json dan semua sumber di satu folder. Gunakan timeline dari Sprin
 | formats | Objek dengan portrait dan landscape, masing-masing berisi [lebar, tinggi] piksel genap |
 | audio | Path relatif untuk vo dan stem pilihan music, ambience, sfx |
 | shots[].asset dan kind | Path relatif dan jenis footage atau photo. Footage diputar dari awal sumber pada tiap shot dan harus cukup panjang. |
-| shots[].focus | Objek opsional per orientasi berisi [x,y] dalam rentang 0–1. Sumber mengisi kanvas, lalu dipotong menurut fokus. |
+| shots[].focus | Objek opsional per orientasi berisi [x,y] dalam rentang 0–1. Sumber mengisi kanvas, lalu dipotong menurut fokus. Fokus shot untuk orientasi itu menang atas `camera.focus` di berkas direction; `camera.focus` hanya nilai bawaan bagi shot yang tidak menyetelnya, dan [0.5, 0.5] bila keduanya tidak ada. |
 | shots[].overlays | Objek per orientasi berisi daftar kotak grafis. Setiap kotak memiliki rect berupa [x,y,lebar,tinggi] relatif ke kanvas dan color berupa enam digit RGB. |
 
 ```sh
