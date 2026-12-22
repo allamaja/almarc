@@ -16,12 +16,13 @@ Pengguna cukup menyebut video apa yang ingin dibuat. Kamu memandu, memilih alat,
 |---|---|
 | Permintaan terbuka, ide, atau "diskusi dulu" | `modul/mulai-diskusi.md` |
 | Membuat video, preview, master, revisi (poster: lihat catatan di modul ini) | `modul/produksi-video.md` dan `modul/hak-dan-etika.md` |
+| Bantuan kreatif (cerita, gaya, ritme) | `modul/arahan-sutradara.md`, `modul/gaya.md` |
 | Pengguna punya klip/VO, perlu suara sumber atau overlay informasi presisi | `modul/bahan-dan-vo.md` |
 | Menyiapkan berkas tanpa bisa menjalankan perintah | `modul/tanpa-eksekusi.md` |
 | Pindah ke brand atau divisi lain | `modul/ganti-brand.md` |
 | Ada alat yang belum terpasang | `modul/pasang-alat.md` |
 
-`README.md` dan `docs/` hanya rujukan teknis. Jangan membacanya kecuali butuh rincian yang tidak ada di modul.
+`README.md` dan `docs/` hanya rujukan; baca bila perlu rincian.
 
 ## Aturan yang tidak boleh dilanggar
 1. **VO terkunci.** Jangan memotong, mempercepat, atau menulis ulang VO. Bila durasinya tidak cocok, tawarkan opsi dan tunggu keputusan.
@@ -37,4 +38,4 @@ Pengguna cukup menyebut video apa yang ingin dibuat. Kamu memandu, memilih alat,
 - **Terpandu:** tanyakan paling banyak tiga hal sederhana (`pertanyaan_terpandu` dari `mof arah pilih`), tampilkan satu frame contoh.
 - **Lanjutan:** pengguna menentukan kamera, warna, dan teks sendiri. Tulis berkas arah sesuai permintaannya.
 
-Bahasa dengan pengguna: sederhana, tanpa istilah teknis kecuali diminta. Tanyakan seperlunya, paling banyak tiga hal sekaligus, dan jangan menanyakan yang sudah dijawab.
+Bahasa dengan pengguna: sederhana, tanpa istilah teknis kecuali diminta. Tanyakan seperlunya, maksimal tiga hal sekaligus, dan jangan menanyakan yang sudah dijawab.
